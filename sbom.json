@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-04T14:54:37Z",
+  "generated": "2026-11-12T22:56:20Z",
   "image": "transmission-wireguard",
   "tags": {
     "pkg": {
       "app_version": "4.1.4",
       "arch": "amd64",
-      "generated": "2026-11-04T14:52:43Z",
+      "generated": "2026-11-12T22:55:35Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -460,7 +460,7 @@
     "pkg-latest": {
       "app_version": "4.1.4",
       "arch": "amd64",
-      "generated": "2026-11-04T14:54:01Z",
+      "generated": "2026-11-12T22:55:28Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -858,7 +858,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.8.4"
+            "version": "2.9.0"
           },
           {
             "licenses": [
