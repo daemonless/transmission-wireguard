@@ -39,7 +39,7 @@ services:
     environment:
       - WG_PRIVATE_KEY=your-private-key  # Your WireGuard private key
       - WG_PEER_PUBLIC_KEY=vpn-server-public-key  # VPN server's public key
-      - WG_ENDPOINT=vpn.example.com:51820  # VPN server address (host:port)
+      - WG_ENDPOINT=  # VPN server address (host:port, e.g. vpn.example.com:51820)
       - WG_ADDRESS=10.5.0.2/32  # Your tunnel IP address (default: 10.5.0.2/32)
       - WG_DNS=1.1.1.1  # DNS server to use (default: 1.1.1.1)
       - PUID=1000  # User ID for the application process
@@ -70,7 +70,7 @@ Save as `compose.yaml`, then run `podman-compose up -d`.
 DIRECTOR_PROJECT=transmission-wireguard
 WG_PRIVATE_KEY=your-private-key
 WG_PEER_PUBLIC_KEY=vpn-server-public-key
-WG_ENDPOINT=vpn.example.com:51820
+WG_ENDPOINT=
 WG_ADDRESS=10.5.0.2/32
 WG_DNS=1.1.1.1
 PUID=1000
@@ -153,7 +153,7 @@ services:
     environment:
       - WG_PRIVATE_KEY=your-private-key
       - WG_PEER_PUBLIC_KEY=vpn-server-public-key
-      - WG_ENDPOINT=vpn.example.com:51820
+      - WG_ENDPOINT=
       - WG_ADDRESS=10.5.0.2/32
       - WG_DNS=1.1.1.1
       - PUID=1000
@@ -175,7 +175,7 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 |----------|---------|-------------|
 | `WG_PRIVATE_KEY` | `your-private-key` | Your WireGuard private key |
 | `WG_PEER_PUBLIC_KEY` | `vpn-server-public-key` | VPN server's public key |
-| `WG_ENDPOINT` | `vpn.example.com:51820` | VPN server address (host:port) |
+| `WG_ENDPOINT` | `` | VPN server address (host:port, e.g. vpn.example.com:51820) |
 | `WG_ADDRESS` | `10.5.0.2/32` | Your tunnel IP address (default: 10.5.0.2/32) |
 | `WG_DNS` | `1.1.1.1` | DNS server to use (default: 1.1.1.1) |
 | `PUID` | `1000` | User ID for the application process |
