@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-25T11:59:21Z",
+  "generated": "2026-12-01T10:36:13Z",
   "image": "transmission-wireguard",
   "tags": {
     "pkg": {
@@ -458,9 +458,9 @@
       }
     },
     "pkg-latest": {
-      "app_version": "4.1.4",
+      "app_version": "4.1.4_1",
       "arch": "amd64",
-      "generated": "2026-11-25T11:58:09Z",
+      "generated": "2026-12-01T10:35:39Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -700,21 +700,21 @@
               "GPLv3+"
             ],
             "name": "bash",
-            "version": "5.3.20"
+            "version": "5.3.20_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "brotli",
-            "version": "1.2.1_1,1"
+            "version": "1.2.1_2,1"
           },
           {
             "licenses": [
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -728,7 +728,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0"
+            "version": "8.23.0_1"
           },
           {
             "licenses": [
@@ -739,11 +739,18 @@
           },
           {
             "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
               "GPLv3+",
               "LGPL21+"
             ],
             "name": "gettext-runtime",
-            "version": "1.0_1"
+            "version": "1.0_2"
           },
           {
             "licenses": [
@@ -778,7 +785,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libevent",
-            "version": "2.1.13"
+            "version": "2.1.13_1"
           },
           {
             "licenses": [
@@ -793,7 +800,7 @@
               "GPLv2"
             ],
             "name": "liblz4",
-            "version": "1.11.1,1"
+            "version": "1.11.1_1,1"
           },
           {
             "licenses": [
@@ -807,7 +814,7 @@
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.71.0"
+            "version": "1.71.0_1"
           },
           {
             "licenses": [
@@ -821,7 +828,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libssh2",
-            "version": "1.11.1_1,3"
+            "version": "1.11.1_2,3"
           },
           {
             "licenses": [
@@ -830,7 +837,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2"
+            "version": "1.4.2_1"
           },
           {
             "licenses": [
@@ -844,7 +851,7 @@
               "BSD3CLAUSE"
             ],
             "name": "miniupnpc",
-            "version": "2.3.3_1"
+            "version": "2.3.5_1"
           },
           {
             "licenses": [
@@ -858,21 +865,28 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.3"
+            "version": "2.9.4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
           },
           {
             "licenses": [
               "GPLv3+"
             ],
             "name": "transmission-daemon",
-            "version": "4.1.4"
+            "version": "4.1.4_1"
           },
           {
             "licenses": [
               "GPLv3+"
             ],
             "name": "transmission-web",
-            "version": "4.1.4"
+            "version": "4.1.4_1"
           },
           {
             "licenses": [
@@ -887,7 +901,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_2"
+            "version": "1.5.7_3"
           }
         ],
         "go": [],
@@ -901,7 +915,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 60,
+        "freebsd": 62,
         "go": 0,
         "java": 0,
         "node": 0,
@@ -909,7 +923,7 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 60
+        "total": 62
       }
     }
   }
