@@ -18,13 +18,44 @@ Transmission BitTorrent client with built-in WireGuard VPN support.
 | **Source** | [https://github.com/transmission/transmission](https://github.com/transmission/transmission) |
 | **Website** | [https://transmissionbt.com/](https://transmissionbt.com/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Most users — recommended. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+## WireGuard Setup
+
+### Host Requirements
+
+Load the WireGuard kernel module on the host:
+```bash
+kldload if_wg
+echo 'if_wg_load="YES"' >> /boot/loader.conf
+```
+
+### VNET Required
+
+This container requires its own network stack. Add the annotation:
+```
+--annotation 'org.freebsd.jail.vnet=new'
+```
+
+### Getting VPN Credentials
+
+From your VPN provider (Mullvad, PIA, ProtonVPN, etc.), get:
+- **Private Key** - Your client private key
+- **Public Key** - The VPN server's public key
+- **Endpoint** - Server address like `vpn.example.com:51820`
+- **Address** - Your assigned tunnel IP
+
+### Kill Switch
+
+Traffic is routed through the VPN interface. If the VPN connection drops, Transmission loses connectivity - no IP leaks.
+
+### Verifying VPN
+
+Check your public IP from inside the container:
+```bash
+podman exec transmission-wireguard fetch -qo - https://ifconfig.me
+```
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -138,6 +169,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Transmission with WireGuard** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install transmission-wireguard
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -198,42 +237,11 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 | `51413` | TCP | Torrent traffic (TCP/UDP) |
 | `51413` | UDP | Torrent traffic (TCP/UDP) |
 
-## WireGuard Setup
-
-### Host Requirements
-
-Load the WireGuard kernel module on the host:
-```bash
-kldload if_wg
-echo 'if_wg_load="YES"' >> /boot/loader.conf
-```
-
-### VNET Required
-
-This container requires its own network stack. Add the annotation:
-```
---annotation 'org.freebsd.jail.vnet=new'
-```
-
-### Getting VPN Credentials
-
-From your VPN provider (Mullvad, PIA, ProtonVPN, etc.), get:
-- **Private Key** - Your client private key
-- **Public Key** - The VPN server's public key
-- **Endpoint** - Server address like `vpn.example.com:51820`
-- **Address** - Your assigned tunnel IP
-
-### Kill Switch
-
-Traffic is routed through the VPN interface. If the VPN connection drops, Transmission loses connectivity - no IP leaks.
-
-### Verifying VPN
-
-Check your public IP from inside the container:
-```bash
-podman exec transmission-wireguard fetch -qo - https://ifconfig.me
-```
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Most users — recommended. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
