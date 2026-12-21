@@ -40,8 +40,15 @@ This container requires its own network stack. Add the annotation:
 From your VPN provider (Mullvad, PIA, ProtonVPN, etc.), get:
 - **Private Key** - Your client private key
 - **Public Key** - The VPN server's public key
+- **Preshared Key** *(optional)* - Required by some providers
 - **Endpoint** - Server address like `vpn.example.com:51820`
 - **Address** - Your assigned tunnel IP
+
+Alternatively, place a standard `wg0.conf` directly in `/config/wg0.conf`.
+
+### Local Network Access (Web UI)
+
+When the VPN is active, all traffic routes through `wg0`. Set `LOCAL_NETWORK` to your LAN subnet(s) (e.g. `192.168.1.0/24` or `192.168.1.0/24,10.0.0.0/8`) so replies to LAN clients accessing the Web UI on port `9091` bypass the tunnel.
 
 ### Kill Switch
 
@@ -70,9 +77,11 @@ services:
     environment:
       - WG_PRIVATE_KEY=your-private-key  # Your WireGuard private key
       - WG_PEER_PUBLIC_KEY=vpn-server-public-key  # VPN server's public key
+      - WG_PRESHARED_KEY=<WG_PRESHARED_KEY>  # Optional WireGuard preshared key (if required by your VPN provider)
       - WG_ENDPOINT=  # VPN server address (host:port, e.g. vpn.example.com:51820)
       - WG_ADDRESS=10.5.0.2/32  # Your tunnel IP address (default: 10.5.0.2/32)
       - WG_DNS=1.1.1.1  # DNS server to use (default: 1.1.1.1)
+      - LOCAL_NETWORK=  # Comma-separated LAN CIDRs allowed to reach the Web UI (e.g. 192.168.1.0/24)
       - PUID=1000  # User ID for the application process
       - PGID=1000  # Group ID for the application process
       - TZ=UTC  # Timezone for the container
@@ -82,8 +91,6 @@ services:
       - "/containers/transmission-wireguard/watch:/watch"
     ports:
       - "9091:9091"
-      - "51413:51413"
-      - "51413:51413/udp"
     annotations:
       org.freebsd.jail.vnet: "new"
     # always (not unless-stopped) so FreeBSD's podman rc.d auto-starts it at boot
@@ -101,9 +108,11 @@ Save as `compose.yaml`, then run `podman-compose up -d`.
 DIRECTOR_PROJECT=transmission-wireguard
 WG_PRIVATE_KEY=your-private-key
 WG_PEER_PUBLIC_KEY=vpn-server-public-key
+WG_PRESHARED_KEY=<WG_PRESHARED_KEY>
 WG_ENDPOINT=
 WG_ADDRESS=10.5.0.2/32
 WG_DNS=1.1.1.1
+LOCAL_NETWORK=
 PUID=1000
 PGID=1000
 TZ=UTC
@@ -123,16 +132,16 @@ services:
     options:
       - container: 'args:--pull'
       - expose: '9091:9091 proto:tcp'
-      - expose: '51413:51413 proto:tcp'
-      - expose: '51413:51413 proto:udp'
     oci:
       user: root
       environment:
         - WG_PRIVATE_KEY: !ENV '${WG_PRIVATE_KEY}'
         - WG_PEER_PUBLIC_KEY: !ENV '${WG_PEER_PUBLIC_KEY}'
+        - WG_PRESHARED_KEY: !ENV '${WG_PRESHARED_KEY}'
         - WG_ENDPOINT: !ENV '${WG_ENDPOINT}'
         - WG_ADDRESS: !ENV '${WG_ADDRESS}'
         - WG_DNS: !ENV '${WG_DNS}'
+        - LOCAL_NETWORK: !ENV '${LOCAL_NETWORK}'
         - PUID: !ENV '${PUID}'
         - PGID: !ENV '${PGID}'
         - TZ: !ENV '${TZ}'
@@ -192,9 +201,11 @@ services:
     environment:
       - WG_PRIVATE_KEY=your-private-key
       - WG_PEER_PUBLIC_KEY=vpn-server-public-key
+      - WG_PRESHARED_KEY=<WG_PRESHARED_KEY>
       - WG_ENDPOINT=
       - WG_ADDRESS=10.5.0.2/32
       - WG_DNS=1.1.1.1
+      - LOCAL_NETWORK=
       - PUID=1000
       - PGID=1000
       - TZ=UTC
@@ -214,9 +225,11 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 |----------|---------|-------------|
 | `WG_PRIVATE_KEY` | `your-private-key` | Your WireGuard private key |
 | `WG_PEER_PUBLIC_KEY` | `vpn-server-public-key` | VPN server's public key |
+| `WG_PRESHARED_KEY` | `<WG_PRESHARED_KEY>` | Optional WireGuard preshared key (if required by your VPN provider) |
 | `WG_ENDPOINT` | `` | VPN server address (host:port, e.g. vpn.example.com:51820) |
 | `WG_ADDRESS` | `10.5.0.2/32` | Your tunnel IP address (default: 10.5.0.2/32) |
 | `WG_DNS` | `1.1.1.1` | DNS server to use (default: 1.1.1.1) |
+| `LOCAL_NETWORK` | `` | Comma-separated LAN CIDRs allowed to reach the Web UI (e.g. 192.168.1.0/24) |
 | `PUID` | `1000` | User ID for the application process |
 | `PGID` | `1000` | Group ID for the application process |
 | `TZ` | `UTC` | Timezone for the container |
@@ -234,8 +247,6 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `9091` | TCP | Web UI |
-| `51413` | TCP | Torrent traffic (TCP/UDP) |
-| `51413` | UDP | Torrent traffic (TCP/UDP) |
 
 ## Version Tags
 | Tag | Description | Best For |
