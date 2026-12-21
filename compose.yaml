@@ -35,8 +35,15 @@ x-daemonless:
     From your VPN provider (Mullvad, PIA, ProtonVPN, etc.), get:
     - **Private Key** - Your client private key
     - **Public Key** - The VPN server's public key
+    - **Preshared Key** *(optional)* - Required by some providers
     - **Endpoint** - Server address like `vpn.example.com:51820`
     - **Address** - Your assigned tunnel IP
+
+    Alternatively, place a standard `wg0.conf` directly in `/config/wg0.conf`.
+
+    ### Local Network Access (Web UI)
+
+    When the VPN is active, all traffic routes through `wg0`. Set `LOCAL_NETWORK` to your LAN subnet(s) (e.g. `192.168.1.0/24` or `192.168.1.0/24,10.0.0.0/8`) so replies to LAN clients accessing the Web UI on port `9091` bypass the tunnel.
 
     ### Kill Switch
 
@@ -62,18 +69,23 @@ x-daemonless:
         desc: "VPN server's public key"
         generate: false
         level: primary
+      WG_PRESHARED_KEY:
+        desc: "Optional WireGuard preshared key (if required by your VPN provider)"
+        generate: false
       WG_ENDPOINT:
         desc: "VPN server address (host:port, e.g. vpn.example.com:51820)"
         level: primary
       WG_ADDRESS: "Your tunnel IP address (default: 10.5.0.2/32)"
       WG_DNS: "DNS server to use (default: 1.1.1.1)"
+      LOCAL_NETWORK:
+        desc: "Comma-separated LAN CIDRs allowed to reach the Web UI (e.g. 192.168.1.0/24)"
+        level: primary
     volumes:
       /config: "Configuration directory (settings.json, WireGuard configs)"
       /downloads: "Download directory"
       /watch: "Watch directory for torrent files"
     ports:
       9091: "Web UI"
-      51413: "Torrent traffic (TCP/UDP)"
 
 services:
   transmission-wireguard:
@@ -87,9 +99,11 @@ services:
     environment:
       - WG_PRIVATE_KEY=your-private-key
       - WG_PEER_PUBLIC_KEY=vpn-server-public-key
+      - WG_PRESHARED_KEY=
       - WG_ENDPOINT=
       - WG_ADDRESS=10.5.0.2/32
       - WG_DNS=1.1.1.1
+      - LOCAL_NETWORK=
       - PUID=1000
       - PGID=1000
       - TZ=UTC
@@ -101,5 +115,3 @@ services:
 
     ports:
       - "9091:9091"
-      - "51413:51413"
-      - "51413:51413/udp"

@@ -53,7 +53,7 @@ COPY root/ /
 RUN chmod +x /daemonless/libexec/* /daemonless/init.d/*
 
 # --- Expose (Injected by Generator) ---
-EXPOSE 9091 51413 51413
+EXPOSE 9091
 
 # --- Volumes (Injected by Generator) ---
 VOLUME /config /downloads /watch

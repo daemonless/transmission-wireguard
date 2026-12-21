@@ -6,29 +6,31 @@
 # 2. Set environment variables:
 #    - WG_PRIVATE_KEY (required)
 #    - WG_PEER_PUBLIC_KEY (required)
+#    - WG_PRESHARED_KEY (optional)
 #    - WG_ENDPOINT (required) - e.g., vpn.example.com:51820
 #    - WG_ADDRESS (optional, default: 10.5.0.2/32)
 #    - WG_DNS (optional, default: 1.1.1.1)
 #    - WG_ALLOWED_IPS (optional, default: 0.0.0.0/0)
 #    - WG_PERSISTENT_KEEPALIVE (optional, default: 25)
+#    - LOCAL_NETWORK (optional) - comma-separated LAN CIDRs (e.g. 192.168.1.0/24)
 
 echo "[wireguard] Configuring WireGuard VPN..."
 
 # Check for mounted config file first
 if [ -f /config/wg0.conf ]; then
     echo "[wireguard] Using mounted config file: /config/wg0.conf"
-    cp /config/wg0.conf /etc/wireguard/wg0.conf
+    tr -d '\r' < /config/wg0.conf > /etc/wireguard/wg0.conf
     chmod 600 /etc/wireguard/wg0.conf
 
     # Extract private key for wg command (wg setconf doesn't handle [Interface])
-    WG_PRIVATE_KEY=$(sed -n 's/^PrivateKey *= *//p' /config/wg0.conf)
+    WG_PRIVATE_KEY=$(sed -n 's/^[[:space:]]*PrivateKey[[:space:]]*=[[:space:]]*//p' /etc/wireguard/wg0.conf | sed 's/[[:space:]]*$//')
 
     # Create peer-only config for wg setconf
-    sed -n '/^\[Peer\]/,$ p' /config/wg0.conf > /etc/wireguard/peer.conf
+    sed -n '/^\[Peer\]/,$ p' /etc/wireguard/wg0.conf > /etc/wireguard/peer.conf
 
     # Extract address and DNS for interface setup
-    WG_ADDRESS=$(sed -n 's/^Address *= *//p' /config/wg0.conf)
-    WG_DNS=$(sed -n 's/^DNS *= *//p' /config/wg0.conf)
+    WG_ADDRESS=$(sed -n 's/^[[:space:]]*Address[[:space:]]*=[[:space:]]*//p' /etc/wireguard/wg0.conf | sed 's/[[:space:]]*$//')
+    WG_DNS=$(sed -n 's/^[[:space:]]*DNS[[:space:]]*=[[:space:]]*//p' /etc/wireguard/wg0.conf | sed 's/[[:space:]]*$//')
 
 elif [ -n "$WG_PRIVATE_KEY" ] && [ -n "$WG_PEER_PUBLIC_KEY" ] && [ -n "$WG_ENDPOINT" ]; then
     echo "[wireguard] Using environment variables for configuration"
@@ -39,29 +41,29 @@ elif [ -n "$WG_PRIVATE_KEY" ] && [ -n "$WG_PEER_PUBLIC_KEY" ] && [ -n "$WG_ENDPO
     WG_ALLOWED_IPS=${WG_ALLOWED_IPS:-0.0.0.0/0}
     WG_PERSISTENT_KEEPALIVE=${WG_PERSISTENT_KEEPALIVE:-25}
 
-    # Create full config for reference
-    cat > /etc/wireguard/wg0.conf << EOF
-[Interface]
-PrivateKey = ${WG_PRIVATE_KEY}
-Address = ${WG_ADDRESS}
-DNS = ${WG_DNS}
-
-[Peer]
-PublicKey = ${WG_PEER_PUBLIC_KEY}
-AllowedIPs = ${WG_ALLOWED_IPS}
-Endpoint = ${WG_ENDPOINT}
-PersistentKeepalive = ${WG_PERSISTENT_KEEPALIVE}
-EOF
-    chmod 600 /etc/wireguard/wg0.conf
-
     # Create peer-only config for wg setconf
-    cat > /etc/wireguard/peer.conf << EOF
-[Peer]
-PublicKey = ${WG_PEER_PUBLIC_KEY}
-AllowedIPs = ${WG_ALLOWED_IPS}
-Endpoint = ${WG_ENDPOINT}
-PersistentKeepalive = ${WG_PERSISTENT_KEEPALIVE}
-EOF
+    {
+        echo "[Peer]"
+        echo "PublicKey = ${WG_PEER_PUBLIC_KEY}"
+        if [ -n "$WG_PRESHARED_KEY" ]; then
+            echo "PresharedKey = ${WG_PRESHARED_KEY}"
+        fi
+        echo "AllowedIPs = ${WG_ALLOWED_IPS}"
+        echo "Endpoint = ${WG_ENDPOINT}"
+        echo "PersistentKeepalive = ${WG_PERSISTENT_KEEPALIVE}"
+    } > /etc/wireguard/peer.conf
+    chmod 600 /etc/wireguard/peer.conf
+
+    # Create full config for reference
+    {
+        echo "[Interface]"
+        echo "PrivateKey = ${WG_PRIVATE_KEY}"
+        echo "Address = ${WG_ADDRESS}"
+        echo "DNS = ${WG_DNS}"
+        echo ""
+        cat /etc/wireguard/peer.conf
+    } > /etc/wireguard/wg0.conf
+    chmod 600 /etc/wireguard/wg0.conf
 
 else
     echo "[wireguard] ERROR: No WireGuard configuration found!"
