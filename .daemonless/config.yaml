@@ -2,6 +2,9 @@ icon: ':simple-wireguard:'
 cit:
   mode: shell
 build:
+  architectures:
+    - amd64
+    - aarch64
   pkg_name: transmission-daemon
   variants:
     - tag: pkg
