@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-24T11:39:39Z",
+  "generated": "2026-12-25T12:39:58Z",
   "image": "transmission-wireguard",
   "tags": {
     "pkg-aarch64": {
-      "app_version": "4.1.4_1",
+      "app_version": "4.1.5_1",
       "arch": "aarch64",
-      "generated": "2026-12-24T11:37:52Z",
+      "generated": "2026-12-25T12:38:12Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -273,7 +273,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -424,14 +424,14 @@
               "GPLv3+"
             ],
             "name": "transmission-daemon",
-            "version": "4.1.4_1"
+            "version": "4.1.5_1"
           },
           {
             "licenses": [
               "GPLv3+"
             ],
             "name": "transmission-web",
-            "version": "4.1.4_1"
+            "version": "4.1.5_1"
           },
           {
             "licenses": [
@@ -474,7 +474,7 @@
     "pkg-latest-aarch64": {
       "app_version": "4.1.5_1",
       "arch": "aarch64",
-      "generated": "2026-12-24T11:37:57Z",
+      "generated": "2026-12-25T12:38:17Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
