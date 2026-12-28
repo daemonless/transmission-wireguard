@@ -93,9 +93,6 @@ services:
     container_name: transmission-wireguard
     restart: unless-stopped
 
-    annotations:
-      org.freebsd.jail.vnet: "new"
-
     environment:
       - WG_PRIVATE_KEY=your-private-key
       - WG_PEER_PUBLIC_KEY=vpn-server-public-key
