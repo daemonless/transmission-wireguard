@@ -12,6 +12,7 @@ x-daemonless:
   mlock: false
   upstream_binary: false
   appjail: true
+  web_port: 9091
   notes: |
     ## WireGuard Setup
 
