@@ -91,8 +91,6 @@ services:
       - "/containers/transmission-wireguard/watch:/watch"
     ports:
       - "9091:9091"
-    annotations:
-      org.freebsd.jail.vnet: "new"
     # always (not unless-stopped) so FreeBSD's podman rc.d auto-starts it at boot
     restart: always
 ```
