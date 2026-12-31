@@ -3,7 +3,7 @@ name: transmission-wireguard
 x-daemonless:
   title: "Transmission with WireGuard"
   icon: ":simple-wireguard:"
-  category: "Downloaders"
+  category: "Media Automation"
   description: "Transmission BitTorrent client with built-in WireGuard VPN support."
   upstream_url: "https://github.com/transmission/transmission"
   web_url: "https://transmissionbt.com/"
